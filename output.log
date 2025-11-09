@@ -1,0 +1,803 @@
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+corrplot 0.95 loaded
+VIM is ready to use.
+
+Suggestions and bug-reports can be submitted at: https://github.com/statistikat/VIM/issues
+
+Attaching package: ‘VIM’
+
+The following object is masked from ‘package:datasets’:
+
+    sleep
+
+
+Attaching package: ‘car’
+
+The following object is masked from ‘package:dplyr’:
+
+    recode
+
+
+Attaching package: ‘DescTools’
+
+The following object is masked from ‘package:car’:
+
+    Recode
+
+Type 'citation("pROC")' for a citation.
+
+Attaching package: ‘pROC’
+
+The following object is masked from ‘package:colorspace’:
+
+    coords
+
+The following objects are masked from ‘package:stats’:
+
+    cov, smooth, var
+
+also installing the dependency ‘pbapply’
+
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/pbapply_1.7-4.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/ResourceSelection_0.3-6.tgz'
+
+The downloaded binary packages are in
+	/var/folders/5h/4l_lnyrx7xg3twyspxbcf2300000gn/T//RtmpeVDLLl/downloaded_packages
+ResourceSelection 0.3-6 	 2023-06-27
+also installing the dependencies ‘pkgbuild’, ‘rprojroot’, ‘diffobj’, ‘evaluate’, ‘highr’, ‘xfun’, ‘yaml’, ‘brio’, ‘callr’, ‘desc’, ‘pkgload’, ‘praise’, ‘processx’, ‘ps’, ‘waldo’, ‘egg’, ‘knitr’, ‘testthat’
+
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/pkgbuild_1.4.8.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/rprojroot_2.1.1.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/diffobj_0.3.6.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/evaluate_1.0.5.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/highr_0.11.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/xfun_0.54.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/yaml_2.3.10.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/brio_1.1.5.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/callr_3.7.6.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/desc_1.4.3.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/pkgload_1.4.1.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/praise_1.0.0.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/processx_3.8.6.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/ps_1.9.1.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/waldo_0.6.2.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/egg_0.4.5.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/knitr_1.50.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/testthat_3.2.3.tgz'
+trying URL 'https://cran.rstudio.com/bin/macosx/big-sur-arm64/contrib/4.5/gridExtra_2.3.tgz'
+
+The downloaded binary packages are in
+	/var/folders/5h/4l_lnyrx7xg3twyspxbcf2300000gn/T//RtmpeVDLLl/downloaded_packages
+
+Attaching package: ‘gridExtra’
+
+The following object is masked from ‘package:dplyr’:
+
+    combine
+
+=== ĐỌC DỮ LIỆU ===
+
+=== TỔNG QUAN DATASET ===
+Số quan sát: 10000 
+Số biến: 9 
+
+Cấu trúc dữ liệu:
+'data.frame':	10000 obs. of  9 variables:
+ $ id              : int  670 3044 5912 5418 9452 5942 7808 5065 7993 4509 ...
+ $ full_name       : chr  "User670" "User3044" "User5912" "User5418" ...
+ $ age             : num  22 NA 41 34 39 NA 26 40 NA NA ...
+ $ gender          : chr  "" "Male" "Non-Binary" "Male" ...
+ $ device_type     : chr  "Desktop" "Desktop" "" "" ...
+ $ ad_position     : chr  "Top" "Top" "Side" "" ...
+ $ browsing_history: chr  "Shopping" "" "Education" "Entertainment" ...
+ $ time_of_day     : chr  "Afternoon" "" "Night" "Evening" ...
+ $ click           : int  1 1 1 1 0 1 1 0 1 1 ...
+
+=== THÔNG TIN CƠ BẢN ===
+       id         full_name              age          gender         
+ Min.   :    5   Length:10000       Min.   :18.0   Length:10000      
+ 1st Qu.: 2529   Class :character   1st Qu.:29.0   Class :character  
+ Median : 5218   Mode  :character   Median :39.5   Mode  :character  
+ Mean   : 5060                      Mean   :40.2                     
+ 3rd Qu.: 7466                      3rd Qu.:52.0                     
+ Max.   :10000                      Max.   :64.0                     
+                                    NA's   :4766                     
+ device_type        ad_position        browsing_history   time_of_day       
+ Length:10000       Length:10000       Length:10000       Length:10000      
+ Class :character   Class :character   Class :character   Class :character  
+ Mode  :character   Mode  :character   Mode  :character   Mode  :character  
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+     click     
+ Min.   :0.00  
+ 1st Qu.:0.00  
+ Median :1.00  
+ Mean   :0.65  
+ 3rd Qu.:1.00  
+ Max.   :1.00  
+               
+
+=== PHÂN TÍCH DỮ LIỆU THIẾU ===
+                         Variable Missing_Count Missing_Percent
+id                             id             0            0.00
+full_name               full_name             0            0.00
+age                           age          4766           47.66
+gender                     gender          4693           46.93
+device_type           device_type          2000           20.00
+ad_position           ad_position          2000           20.00
+browsing_history browsing_history          4782           47.82
+time_of_day           time_of_day          2000           20.00
+click                       click             0            0.00
+
+=== SAU KHI XỬ LÝ DỮ LIỆU THIẾU ===
+Số quan sát còn lại: 10000 
+
+=== THỐNG KÊ MÔ TẢ ===
+
+--- Thống kê mô tả cho AGE ---
+    Mean Median       SD Variance Min Max Q1 Q3 IQR
+1 39.865   39.5 9.502445 90.29645  18  64 38 40   2
+
+--- Phân bố CLICK ---
+
+   0    1 
+3500 6500 
+
+   0    1 
+0.35 0.65 
+
+--- Phân bố GENDER ---
+
+    Female       Male Non-Binary    Unknown 
+      1834       1810       1663       4693 
+
+    Female       Male Non-Binary    Unknown 
+    0.1834     0.1810     0.1663     0.4693 
+
+--- Phân bố DEVICE_TYPE ---
+
+Desktop  Mobile  Tablet Unknown 
+   2754    2649    2597    2000 
+
+Desktop  Mobile  Tablet Unknown 
+ 0.2754  0.2649  0.2597  0.2000 
+
+--- Phân bố AD_POSITION ---
+
+ Bottom    Side     Top Unknown 
+   2817    2586    2597    2000 
+
+ Bottom    Side     Top Unknown 
+ 0.2817  0.2586  0.2597  0.2000 
+
+--- Phân bố BROWSING_HISTORY ---
+
+    Education Entertainment          News      Shopping  Social Media 
+         1029          1175           976           984          1054 
+      Unknown 
+         4782 
+
+    Education Entertainment          News      Shopping  Social Media 
+       0.1029        0.1175        0.0976        0.0984        0.1054 
+      Unknown 
+       0.4782 
+
+--- Phân bố TIME_OF_DAY ---
+
+Afternoon   Evening   Morning     Night   Unknown 
+     2016      1958      2126      1900      2000 
+
+Afternoon   Evening   Morning     Night   Unknown 
+   0.2016    0.1958    0.2126    0.1900    0.2000 
+
+=== TẠO BIỂU ĐỒ ===
+Đã tạo các biểu đồ cơ bản!
+
+=== PHÂN TÍCH XÁC SUẤT VÀ PHÂN PHỐI ===
+Xác suất click P(click=1): 0.65 
+Xác suất không click P(click=0): 0.35 
+
+--- Xác suất có điều kiện ---
+
+P(click|gender):
+            
+                  0      1
+  Female     0.3424 0.6576
+  Male       0.3420 0.6580
+  Non-Binary 0.3674 0.6326
+  Unknown    0.3499 0.6501
+
+P(click|device_type):
+         
+               0      1
+  Desktop 0.3359 0.6641
+  Mobile  0.3666 0.6334
+  Tablet  0.3519 0.6481
+  Unknown 0.3450 0.6550
+
+P(click|ad_position):
+         
+               0      1
+  Bottom  0.3127 0.6873
+  Side    0.3685 0.6315
+  Top     0.3650 0.6350
+  Unknown 0.3590 0.6410
+
+P(click|time_of_day):
+           
+                 0      1
+  Afternoon 0.3145 0.6855
+  Evening   0.3703 0.6297
+  Morning   0.3349 0.6651
+  Night     0.3753 0.6247
+  Unknown   0.3580 0.6420
+
+P(click|browsing_history):
+               
+                     0      1
+  Education     0.3722 0.6278
+  Entertainment 0.3123 0.6877
+  News          0.4088 0.5912
+  Shopping      0.3547 0.6453
+  Social Media  0.3643 0.6357
+  Unknown       0.3384 0.6616
+
+--- Kiểm tra phân phối chuẩn của AGE ---
+Shapiro-Wilk test:
+
+	Shapiro-Wilk normality test
+
+data:  sample(data_clean$age, min(5000, nrow(data_clean)))
+W = 0.88356, p-value < 2.2e-16
+
+null device 
+          1 
+
+--- Kiểm tra phân phối Binomial cho CLICK ---
+Số lần thành công (click=1): 6500 
+Tỷ lệ thành công: 0.65 
+Kỳ vọng (n*p): 6500 
+Phương sai (n*p*(1-p)): 2275 
+
+=== ƯỚC LƯỢNG VÀ KHOẢNG TIN CẬY ===
+
+--- Ước lượng điểm cho tỷ lệ click ---
+Ước lượng điểm p̂: 0.65 
+
+--- Khoảng tin cậy 95% cho tỷ lệ click ---
+Khoảng tin cậy 95%: [ 0.6407 ,  0.6593 ]
+
+Kết quả từ prop.test:
+
+	1-sample proportions test with continuity correction
+
+data:  x out of n_total, null probability 0.5
+X-squared = 899.4, df = 1, p-value < 2.2e-16
+alternative hypothesis: true p is not equal to 0.5
+95 percent confidence interval:
+ 0.6405453 0.6593389
+sample estimates:
+   p 
+0.65 
+
+
+--- Khoảng tin cậy 95% cho trung bình độ tuổi ---
+Trung bình độ tuổi: 39.86 
+Khoảng tin cậy 95%: [ 39.68 ,  40.05 ]
+
+Kết quả từ t.test:
+
+	One Sample t-test
+
+data:  data_clean$age
+t = 419.52, df = 9999, p-value < 2.2e-16
+alternative hypothesis: true mean is not equal to 0
+95 percent confidence interval:
+ 39.67873 40.05127
+sample estimates:
+mean of x 
+   39.865 
+
+
+--- Khoảng tin cậy cho tỷ lệ click theo gender ---
+Female : p̂ = 0.6576 , CI 95% = [ 0.6359 ,  0.6793 ]
+Male : p̂ = 0.658 , CI 95% = [ 0.6362 ,  0.6799 ]
+Non-Binary : p̂ = 0.6326 , CI 95% = [ 0.6094 ,  0.6558 ]
+Unknown : p̂ = 0.6501 , CI 95% = [ 0.6365 ,  0.6638 ]
+
+=== KIỂM ĐỊNH GIẢ THUYẾT ===
+
+--- Kiểm định tỷ lệ: H0: p = 0.5 ---
+
+	1-sample proportions test with continuity correction
+
+data:  x out of n_total, null probability 0.5
+X-squared = 899.4, df = 1, p-value < 2.2e-16
+alternative hypothesis: true p is not equal to 0.5
+95 percent confidence interval:
+ 0.6405453 0.6593389
+sample estimates:
+   p 
+0.65 
+
+
+--- Kiểm định trung bình độ tuổi giữa nhóm click và không click ---
+
+	Welch Two Sample t-test
+
+data:  age_click and age_no_click
+t = -5.9264, df = 6725.4, p-value = 3.25e-09
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -1.6033687 -0.8063016
+sample estimates:
+mean of x mean of y 
+ 39.44331  40.64814 
+
+
+--- Kiểm định Chi-square cho độc lập ---
+
+1. Kiểm định Chi-square: Click vs Gender
+
+	Pearson's Chi-squared test
+
+data:  table(data_clean$click, data_clean$gender)
+X-squared = 3.1892, df = 3, p-value = 0.3634
+
+
+2. Kiểm định Chi-square: Click vs Device Type
+
+	Pearson's Chi-squared test
+
+data:  table(data_clean$click, data_clean$device_type)
+X-squared = 5.8688, df = 3, p-value = 0.1182
+
+
+3. Kiểm định Chi-square: Click vs Ad Position
+
+	Pearson's Chi-squared test
+
+data:  table(data_clean$click, data_clean$ad_position)
+X-squared = 24.38, df = 3, p-value = 2.081e-05
+
+
+4. Kiểm định Chi-square: Click vs Browsing History
+
+	Pearson's Chi-squared test
+
+data:  table(data_clean$click, data_clean$browsing_history)
+X-squared = 28.291, df = 5, p-value = 3.193e-05
+
+
+5. Kiểm định Chi-square: Click vs Time of Day
+
+	Pearson's Chi-squared test
+
+data:  table(data_clean$click, data_clean$time_of_day)
+X-squared = 22.739, df = 4, p-value = 0.0001428
+
+
+--- Fisher's Exact Test (ví dụ: Click vs Gender với 2 nhóm) ---
+
+	Fisher's Exact Test for Count Data
+
+data:  table(data_gender_subset$click, data_gender_subset$gender)
+p-value = 0.5828
+alternative hypothesis: two.sided
+
+
+--- One-way ANOVA: So sánh trung bình độ tuổi giữa các nhóm device_type ---
+              Df Sum Sq Mean Sq F value   Pr(>F)    
+device_type    3   1976   658.7   7.309 6.83e-05 ***
+Residuals   9996 900898    90.1                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== PHÂN TÍCH TƯƠNG QUAN ===
+
+--- Tương quan Point-biserial: Age và Click ---
+Hệ số tương quan: -0.0605 
+
+	Pearson's product-moment correlation
+
+data:  data_clean$age and as.numeric(data_clean$click) - 1
+t = -6.0584, df = 9998, p-value = 1.425e-09
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.07998427 -0.04092746
+sample estimates:
+        cor 
+-0.06047901 
+
+
+--- Tương quan Cramér's V ---
+Cramér's V (Click vs Gender): 0.0179 
+Cramér's V (Click vs Device Type): 0.0242 
+Cramér's V (Click vs Ad Position): 0.0494 
+Cramér's V (Click vs Browsing History): 0.0532 
+Cramér's V (Click vs Time of Day): 0.0477 
+
+--- Ma trận tương quan ---
+    age
+age   1
+
+=== PHÂN TÍCH HỒI QUY LOGISTIC ===
+
+--- Mô hình 1: Logistic Regression đơn giản (Age) ---
+
+Call:
+glm(formula = click_num ~ age, family = binomial(link = "logit"), 
+    data = data_clean)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  1.15315    0.09133  12.626  < 2e-16 ***
+age         -0.01334    0.00221  -6.035 1.59e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 12949  on 9999  degrees of freedom
+Residual deviance: 12912  on 9998  degrees of freedom
+AIC: 12916
+
+Number of Fisher Scoring iterations: 4
+
+
+--- Mô hình 2: Logistic Regression đầy đủ ---
+
+Call:
+glm(formula = click_num ~ age + gender + device_type + ad_position + 
+    browsing_history + time_of_day, family = binomial(link = "logit"), 
+    data = data_clean)
+
+Coefficients:
+                               Estimate Std. Error z value Pr(>|z|)    
+(Intercept)                    1.464412   0.138112  10.603  < 2e-16 ***
+age                           -0.013155   0.002232  -5.894 3.77e-09 ***
+genderMale                     0.014966   0.070535   0.212 0.831973    
+genderNon-Binary              -0.090336   0.071427  -1.265 0.205964    
+genderUnknown                 -0.036395   0.058552  -0.622 0.534212    
+device_typeMobile             -0.130295   0.057708  -2.258 0.023956 *  
+device_typeTablet             -0.049803   0.058160  -0.856 0.391827    
+device_typeUnknown            -0.037913   0.062409  -0.607 0.543531    
+ad_positionSide               -0.249596   0.058055  -4.299 1.71e-05 ***
+ad_positionTop                -0.249275   0.058014  -4.297 1.73e-05 ***
+ad_positionUnknown            -0.222566   0.062282  -3.574 0.000352 ***
+browsing_historyEntertainment  0.257156   0.090939   2.828 0.004687 ** 
+browsing_historyNews          -0.135443   0.092383  -1.466 0.142618    
+browsing_historyShopping       0.065464   0.093697   0.699 0.484759    
+browsing_historySocial Media   0.086951   0.091691   0.948 0.342972    
+browsing_historyUnknown        0.162455   0.072040   2.255 0.024129 *  
+time_of_dayEvening            -0.255439   0.067594  -3.779 0.000157 ***
+time_of_dayMorning            -0.095031   0.066899  -1.421 0.155460    
+time_of_dayNight              -0.282448   0.068022  -4.152 3.29e-05 ***
+time_of_dayUnknown            -0.205713   0.067342  -3.055 0.002253 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 12949  on 9999  degrees of freedom
+Residual deviance: 12829  on 9980  degrees of freedom
+AIC: 12869
+
+Number of Fisher Scoring iterations: 4
+
+
+--- Likelihood Ratio Test: So sánh mô hình 1 và 2 ---
+Analysis of Deviance Table
+
+Model 1: click_num ~ age
+Model 2: click_num ~ age + gender + device_type + ad_position + browsing_history + 
+    time_of_day
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1      9998      12912                          
+2      9980      12829 18   83.369 2.191e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Odds Ratio và Confidence Intervals (Mô hình 2) ---
+Waiting for profiling to be done...
+                                                   Variable Coefficient     OR
+(Intercept)                                     (Intercept)      1.4644 4.3250
+age                                                     age     -0.0132 0.9869
+genderMale                                       genderMale      0.0150 1.0151
+genderNon-Binary                           genderNon-Binary     -0.0903 0.9136
+genderUnknown                                 genderUnknown     -0.0364 0.9643
+device_typeMobile                         device_typeMobile     -0.1303 0.8778
+device_typeTablet                         device_typeTablet     -0.0498 0.9514
+device_typeUnknown                       device_typeUnknown     -0.0379 0.9628
+ad_positionSide                             ad_positionSide     -0.2496 0.7791
+ad_positionTop                               ad_positionTop     -0.2493 0.7794
+ad_positionUnknown                       ad_positionUnknown     -0.2226 0.8005
+browsing_historyEntertainment browsing_historyEntertainment      0.2572 1.2932
+browsing_historyNews                   browsing_historyNews     -0.1354 0.8733
+browsing_historyShopping           browsing_historyShopping      0.0655 1.0677
+browsing_historySocial Media   browsing_historySocial Media      0.0870 1.0908
+browsing_historyUnknown             browsing_historyUnknown      0.1625 1.1764
+time_of_dayEvening                       time_of_dayEvening     -0.2554 0.7746
+time_of_dayMorning                       time_of_dayMorning     -0.0950 0.9093
+time_of_dayNight                           time_of_dayNight     -0.2824 0.7539
+time_of_dayUnknown                       time_of_dayUnknown     -0.2057 0.8141
+                              CI_Lower CI_Upper P_value
+(Intercept)                     3.3016   5.6738  0.0000
+age                             0.9826   0.9913  0.0000
+genderMale                      0.8840   1.1656  0.8320
+genderNon-Binary                0.7943   1.0509  0.2060
+genderUnknown                   0.8594   1.0812  0.5342
+device_typeMobile               0.7839   0.9829  0.0240
+device_typeTablet               0.8489   1.0663  0.3918
+device_typeUnknown              0.8520   1.0882  0.5435
+ad_positionSide                 0.6953   0.8730  0.0000
+ad_positionTop                  0.6955   0.8732  0.0000
+ad_positionUnknown              0.7085   0.9044  0.0004
+browsing_historyEntertainment   1.0822   1.5458  0.0047
+browsing_historyNews            0.7286   1.0466  0.1426
+browsing_historyShopping        0.8886   1.2830  0.4848
+browsing_historySocial Media    0.9114   1.3057  0.3430
+browsing_historyUnknown         1.0209   1.3542  0.0241
+time_of_dayEvening              0.6784   0.8842  0.0002
+time_of_dayMorning              0.7975   1.0367  0.1555
+time_of_dayNight                0.6598   0.8614  0.0000
+time_of_dayUnknown              0.7133   0.9289  0.0023
+
+--- Goodness of Fit ---
+Deviance (Model 1): 12912.39 
+Deviance (Model 2): 12829.02 
+AIC (Model 1): 12916.39 
+AIC (Model 2): 12869.02 
+BIC (Model 1): 12930.81 
+BIC (Model 2): 13013.23 
+
+McFadden's R² (Model 1): 0.0028 
+McFadden's R² (Model 2): 0.0093 
+Nagelkerke's R² (Model 1): 0.0039 
+Nagelkerke's R² (Model 2): 0.0128 
+Cox & Snell's R² (Model 1): 0.0036 
+Cox & Snell's R² (Model 2): 0.0119 
+
+--- Hosmer-Lemeshow Test (Model 2) ---
+
+	Hosmer and Lemeshow goodness of fit (GOF) test
+
+data:  model2$y, fitted(model2)
+X-squared = 26.048, df = 8, p-value = 0.00103
+
+
+--- Model Diagnostics ---
+VIF Values:
+                     GVIF Df GVIF^(1/(2*Df))
+age              1.010761  1        1.005366
+gender           1.021271  3        1.003514
+device_type      1.023835  3        1.003934
+ad_position      1.016776  3        1.002777
+browsing_history 1.037747  5        1.003712
+time_of_day      1.021144  4        1.002619
+
+--- Dự đoán và Đánh giá Hiệu suất ---
+Confusion Matrix:
+         Actual
+Predicted    0    1
+        0   13   19
+        1 3487 6481
+
+Các chỉ số đánh giá:
+Accuracy: 0.6494 
+Precision: 0.6502 
+Recall (Sensitivity): 0.9971 
+Specificity: 0.0037 
+F1-Score: 0.7871 
+Setting levels: control = 0, case = 1
+Setting direction: controls < cases
+AUC: 0.567 
+null device 
+          1 
+
+--- Cross-validation (K-fold, K=5) ---
+Cross-validation Accuracy (mean): 0.6496 
+Cross-validation AUC (mean): 0.5557 
+
+--- Tạo biểu đồ cho Logistic Regression ---
+Waiting for profiling to be done...
+Waiting for profiling to be done...
+Warning message:
+Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead. 
+Đã tạo các biểu đồ cho Logistic Regression!
+
+=== PHÂN TÍCH PHƯƠNG SAI (ANOVA) ===
+
+--- One-way ANOVA: Age theo Device Type ---
+              Df Sum Sq Mean Sq F value   Pr(>F)    
+device_type    3   1976   658.7   7.309 6.83e-05 ***
+Residuals   9996 900898    90.1                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Post-hoc Test (Tukey HSD) ---
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = age ~ device_type, data = data_clean)
+
+$device_type
+                      diff        lwr        upr     p adj
+Mobile-Desktop  -0.3594432 -1.0232807  0.3043943 0.5048296
+Tablet-Desktop   0.8293730  0.1621566  1.4965895 0.0076853
+Unknown-Desktop  0.0177146 -0.6989234  0.7343526 0.9999081
+Tablet-Mobile    1.1888162  0.5152126  1.8624199 0.0000346
+Unknown-Mobile   0.3771578 -0.3454307  1.0997463 0.5366309
+Unknown-Tablet  -0.8116585 -1.5373524 -0.0859645 0.0211714
+
+null device 
+          1 
+
+--- Two-way ANOVA: Age theo Device Type và Ad Position ---
+                          Df Sum Sq Mean Sq F value   Pr(>F)    
+device_type                3   1976   658.7   7.322 6.71e-05 ***
+ad_position                3    937   312.5   3.473   0.0154 *  
+device_type:ad_position    9   1718   190.9   2.122   0.0245 *  
+Residuals               9984 898242    90.0                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+--- Kiểm tra Tương tác ---
+                          Df Sum Sq Mean Sq F value   Pr(>F)    
+device_type                3   1976   658.7   7.322 6.71e-05 ***
+ad_position                3    937   312.5   3.473   0.0154 *  
+device_type:ad_position    9   1718   190.9   2.122   0.0245 *  
+Residuals               9984 898242    90.0                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== PHÂN TÍCH NÂNG CAO ===
+
+--- Test for Proportions: So sánh tỷ lệ click giữa các nhóm Device Type ---
+         
+             0    1
+  Desktop  925 1829
+  Mobile   971 1678
+  Tablet   914 1683
+  Unknown  690 1310
+
+	4-sample test for equality of proportions without continuity correction
+
+data:  click_by_device_table[, 2] out of rowSums(click_by_device_table)
+X-squared = 5.8688, df = 3, p-value = 0.1182
+alternative hypothesis: two.sided
+sample estimates:
+   prop 1    prop 2    prop 3    prop 4 
+0.6641249 0.6334466 0.6480554 0.6550000 
+
+
+--- Mô hình 3: Logistic Regression với tương tác ---
+
+Call:
+glm(formula = click_num ~ age + gender + device_type + ad_position + 
+    browsing_history + time_of_day + device_type:ad_position + 
+    age:gender, family = binomial(link = "logit"), data = data_clean)
+
+Coefficients:
+                                        Estimate Std. Error z value Pr(>|z|)
+(Intercept)                            1.454e+00  2.371e-01   6.133 8.64e-10
+age                                   -1.261e-02  5.058e-03  -2.493 0.012651
+genderMale                            -1.484e-01  2.954e-01  -0.502 0.615328
+genderNon-Binary                       3.007e-01  3.274e-01   0.919 0.358315
+genderUnknown                         -3.401e-02  2.483e-01  -0.137 0.891084
+device_typeMobile                      1.976e-02  1.126e-01   0.175 0.860704
+device_typeTablet                     -1.806e-01  1.119e-01  -1.614 0.106582
+device_typeUnknown                    -1.450e-01  1.213e-01  -1.196 0.231848
+ad_positionSide                       -2.041e-01  1.124e-01  -1.815 0.069493
+ad_positionTop                        -2.791e-01  1.115e-01  -2.503 0.012308
+ad_positionUnknown                    -3.317e-01  1.207e-01  -2.749 0.005977
+browsing_historyEntertainment          2.721e-01  9.121e-02   2.983 0.002856
+browsing_historyNews                  -1.244e-01  9.258e-02  -1.344 0.179072
+browsing_historyShopping               7.776e-02  9.398e-02   0.827 0.407967
+browsing_historySocial Media           8.103e-02  9.212e-02   0.880 0.379072
+browsing_historyUnknown                1.654e-01  7.222e-02   2.290 0.021993
+time_of_dayEvening                    -2.574e-01  6.778e-02  -3.798 0.000146
+time_of_dayMorning                    -9.534e-02  6.707e-02  -1.421 0.155179
+time_of_dayNight                      -2.824e-01  6.830e-02  -4.136 3.54e-05
+time_of_dayUnknown                    -2.041e-01  6.747e-02  -3.025 0.002484
+device_typeMobile:ad_positionSide     -3.227e-01  1.590e-01  -2.029 0.042449
+device_typeTablet:ad_positionSide      3.484e-02  1.578e-01   0.221 0.825274
+device_typeUnknown:ad_positionSide     1.756e-01  1.743e-01   1.007 0.313842
+device_typeMobile:ad_positionTop      -1.791e-01  1.580e-01  -1.134 0.256860
+device_typeTablet:ad_positionTop       1.952e-01  1.599e-01   1.221 0.222141
+device_typeUnknown:ad_positionTop      1.222e-01  1.702e-01   0.718 0.473007
+device_typeMobile:ad_positionUnknown  -6.500e-02  1.707e-01  -0.381 0.703408
+device_typeTablet:ad_positionUnknown   3.646e-01  1.719e-01   2.121 0.033926
+device_typeUnknown:ad_positionUnknown  1.610e-01  1.819e-01   0.885 0.376171
+age:genderMale                         4.027e-03  7.168e-03   0.562 0.574266
+age:genderNon-Binary                  -9.678e-03  7.901e-03  -1.225 0.220628
+age:genderUnknown                     -4.809e-05  6.002e-03  -0.008 0.993607
+                                         
+(Intercept)                           ***
+age                                   *  
+genderMale                               
+genderNon-Binary                         
+genderUnknown                            
+device_typeMobile                        
+device_typeTablet                        
+device_typeUnknown                       
+ad_positionSide                       .  
+ad_positionTop                        *  
+ad_positionUnknown                    ** 
+browsing_historyEntertainment         ** 
+browsing_historyNews                     
+browsing_historyShopping                 
+browsing_historySocial Media             
+browsing_historyUnknown               *  
+time_of_dayEvening                    ***
+time_of_dayMorning                       
+time_of_dayNight                      ***
+time_of_dayUnknown                    ** 
+device_typeMobile:ad_positionSide     *  
+device_typeTablet:ad_positionSide        
+device_typeUnknown:ad_positionSide       
+device_typeMobile:ad_positionTop         
+device_typeTablet:ad_positionTop         
+device_typeUnknown:ad_positionTop        
+device_typeMobile:ad_positionUnknown     
+device_typeTablet:ad_positionUnknown  *  
+device_typeUnknown:ad_positionUnknown    
+age:genderMale                           
+age:genderNon-Binary                     
+age:genderUnknown                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 12949  on 9999  degrees of freedom
+Residual deviance: 12809  on 9968  degrees of freedom
+AIC: 12873
+
+Number of Fisher Scoring iterations: 4
+
+
+--- Likelihood Ratio Test: Model 2 vs Model 3 ---
+Analysis of Deviance Table
+
+Model 1: click_num ~ age + gender + device_type + ad_position + browsing_history + 
+    time_of_day
+Model 2: click_num ~ age + gender + device_type + ad_position + browsing_history + 
+    time_of_day + device_type:ad_position + age:gender
+  Resid. Df Resid. Dev Df Deviance Pr(>Chi)  
+1      9980      12829                       
+2      9968      12809 12   19.605  0.07494 .
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== TỔNG HỢP KẾT QUẢ ===
+                        Model      AIC      BIC Deviance McFadden_R2
+1          Model 1 (Age only) 12916.39 12930.81 12912.39 0.002821937
+2              Model 2 (Full) 12869.02 13013.23 12829.02 0.009260261
+3 Model 3 (With interactions) 12873.42 13104.15 12809.42 0.010774266
+  Nagelkerke_R2
+1   0.003886575
+2   0.012753900
+3   0.014839097
+
+=== KẾT LUẬN ===
+1. Tỷ lệ click tổng thể: 65 %
+2. Mô hình tốt nhất (theo AIC): Model 2 (Full) 
+3. AUC của mô hình 2: 0.567 
+4. Accuracy của mô hình 2: 0.6494 
+
+=== HOÀN THÀNH PHÂN TÍCH ===
+Tất cả kết quả đã được lưu trong thư mục plots/
